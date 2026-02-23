@@ -1,0 +1,33 @@
+const copyButton = document.getElementById('copy-ip-button');
+        const copyMessage = document.getElementById('copy-message');
+        const ipToCopy = copyButton.getAttribute('data-ip');
+
+        copyButton.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ipToCopy).then(() => {
+                    copyMessage.style.opacity = '1';
+                    copyButton.classList.add('bg-blue-700'); 
+                    
+                    setTimeout(() => {
+                        copyMessage.style.opacity = '0';
+                        copyButton.classList.remove('bg-blue-700');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Eroare la copiere:', err);
+                    alert(`Copiere eșuată. Adresa este: ${ipToCopy}`);
+                });
+            } else {
+                // Fallback
+                const textarea = document.createElement('textarea');
+                textarea.value = ipToCopy;
+                document.body.appendChild(textarea);
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                copyMessage.textContent = 'IP Copiat (metoda clasică)!';
+                copyMessage.style.opacity = '1';
+                    setTimeout(() => {
+                        copyMessage.style.opacity = '0';
+                    }, 2000);
+            }
+        });
